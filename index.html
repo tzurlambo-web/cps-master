@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06152e">
+<title>CPS MASTER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:15px;
+ background:radial-gradient(circle at top,#103c78,#050b19 75%);
+ color:white;font-family:Arial,sans-serif
+}
+.app{
+ width:100%;max-width:600px;padding:25px;
+ background:#0c1931;border:2px solid #16d9ff;
+ border-radius:25px;text-align:center;
+ box-shadow:0 0 30px #008cff66
+}
+h1{font-size:45px;text-shadow:0 0 15px #00d9ff}
+h1 span{display:block;color:#16d9ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:25px 0}
+.stat{background:#07152b;border:1px solid #168cff;border-radius:14px;padding:12px 5px}
+.stat strong{display:block;color:#16d9ff;font-size:28px;margin-top:8px}
+#click{
+ width:100%;height:220px;border:3px solid #16d9ff;
+ border-radius:22px;background:linear-gradient(140deg,#1265c9,#06172f);
+ color:white;font-size:28px;font-weight:bold;
+ box-shadow:0 0 25px #00bfff88;cursor:pointer;
+ touch-action:manipulation
+}
+#click:active{transform:scale(.98);background:#087cff}
+.reset{
+ margin-top:20px;padding:13px 25px;border:1px solid #16d9ff;
+ border-radius:12px;background:#07152b;color:white;
+ font-size:17px;cursor:pointer
+}
+</style>
+</head>
+<body>
+<main class="app">
+<h1>⚡ CPS <span>MASTER</span></h1>
+<p>ТЕСТ СКОРОСТИ КЛИКОВ</p>
+<div class="stats">
+ <div class="stat">CPS<strong id="cps">0</strong></div>
+ <div class="stat">Всего кликов<strong id="total">0</strong></div>
+ <div class="stat">Рекорд<strong id="record">0</strong></div>
+</div>
+<button id="click">⚡<br>НАЖИМАЙ ЗДЕСЬ!</button>
+<br>
+<button class="reset" id="reset">↻ Сбросить</button>
+</main>
+<script>
+let clicks=[];
+let total=0;
+let record=Number(localStorage.getItem("cpsMasterRecord"))||0;
+const $=id=>document.getElementById(id);
+$("record").textContent=record;
+
+$("click").addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ const now=Date.now();
+ clicks.push(now);
+ total++;
+ $("total").textContent=total;
+ update();
+});
+
+function update(){
+ const now=Date.now();
+ clicks=clicks.filter(t=>now-t<1000);
+ $("cps").textContent=clicks.length;
+ if(clicks.length>record){
+  record=clicks.length;
+  localStorage.setItem("cpsMasterRecord",record);
+  $("record").textContent=record;
+ }
+}
+setInterval(update,100);
+
+$("reset").onclick=()=>{
+ clicks=[];
+ total=0;
+ $("total").textContent=0;
+ $("cps").textContent=0;
+};
+</script>
+</body>
+</html>
