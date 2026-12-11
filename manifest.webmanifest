@@ -1,0 +1,18 @@
+{
+  "name": "CPS MASTER",
+  "short_name": "CPS MASTER",
+  "description": "Live Clicks Per Second Counter",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#007bff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
