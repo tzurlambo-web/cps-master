@@ -40,6 +40,15 @@ h1 span{display:block;color:#16d9ff}
 }
 </style>
 </head>
+ <link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#007bff">
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
 <body>
 <main class="app">
 <h1>⚡ CPS <span>MASTER</span></h1>
